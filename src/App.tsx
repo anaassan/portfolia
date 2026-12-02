@@ -1,14 +1,14 @@
+import hanaPhoto from "./assets/hana-portrait.jpeg";
+import Navbar from "./components/Navbar";
+import HeroHeading from "./components/HeroHeading";
 
-
-const App = () => {
-
+export default function App() {
   return (
-    <div>
-      <h1>
-        completed setup project react+typescript
-      </h1>
+    <div className="min-h-screen bg-light-bg dark:bg-dark-bg">
+      <Navbar avatarSrc={hanaPhoto} />
+      <main>
+        <HeroHeading portraitSrc={hanaPhoto} portraitAlt="Hana Hassan Yusuf" />
+      </main>
     </div>
-  )
+  );
 }
-
-export default App

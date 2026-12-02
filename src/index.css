@@ -1,1 +1,51 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-light-bg: #FFFDF9;
+  --color-light-surface: #FFFFFF;
+  --color-dark-bg: #1A1219;
+  --color-dark-surface: #2A1D28;
+  --color-brand-primary: #E11D48;
+  --color-brand-secondary: #D97706;
+}
+
+@keyframes slow-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stack-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slow-orbit {
+  animation: slow-orbit 14s linear infinite;
+}
+
+.animate-stack-marquee {
+  display: flex;
+  width: max-content;
+  animation: stack-marquee 22s linear infinite;
+}
+
+.animate-stack-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-orbit,
+  .animate-stack-marquee {
+    animation: none;
+    transform: none;
+  }
+}
