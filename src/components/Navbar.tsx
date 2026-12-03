@@ -1,21 +1,23 @@
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Sun, Moon } from "lucide-react";
 
 export interface PortfolioNavItem {
   label: string;
   sectionId: string;
+  routePath: string;
 }
 
 const THEME_STORAGE_KEY = "hana-portfolio-theme";
 
 export const HANA_NAV_LINKS: PortfolioNavItem[] = [
-  { label: "Home", sectionId: "home" },
-  { label: "About", sectionId: "about" },
-  { label: "Skills", sectionId: "skills" },
-  { label: "Projects", sectionId: "projects" },
-  { label: "Experience", sectionId: "experience" },
-  { label: "Education", sectionId: "education" },
-  { label: "Contact", sectionId: "contact" },
+  { label: "Home", sectionId: "home", routePath: "/" },
+  { label: "About", sectionId: "about", routePath: "/about" },
+  { label: "Skills", sectionId: "skills", routePath: "/skills" },
+  { label: "Projects", sectionId: "projects", routePath: "/projects" },
+  { label: "Experience", sectionId: "experience", routePath: "/experience" },
+  { label: "Education", sectionId: "education", routePath: "/education" },
+  { label: "Contact", sectionId: "contact", routePath: "/contact" },
 ];
 
 const getInitialDarkMode = (): boolean => {
@@ -27,13 +29,15 @@ const getInitialDarkMode = (): boolean => {
 };
 
 interface NavbarProps {
-  onSelectSection?: (sectionId: string) => void;
   avatarSrc?: string;
+  onSelectSection?: (sectionId: string, routePath: string) => void;
 }
 
-const Navbar = ({ onSelectSection, avatarSrc }: NavbarProps) => {
+const Navbar = ({ avatarSrc, onSelectSection }: NavbarProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState<boolean>(getInitialDarkMode);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -41,30 +45,43 @@ const Navbar = ({ onSelectSection, avatarSrc }: NavbarProps) => {
     window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
   }, [isDark]);
 
-  const handleLinkClick = (sectionId: string) => {
+  const handleNavClick = (item: PortfolioNavItem) => {
     setMobileMenuOpen(false);
 
     if (onSelectSection) {
-      onSelectSection(sectionId);
+      onSelectSection(item.sectionId, item.routePath);
       return;
     }
 
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
+    if (location.pathname === "/") {
+      const sectionEl = document.getElementById(item.sectionId);
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
     }
+
+    if (item.sectionId === "home") {
+      navigate("/");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    navigate(item.routePath);
   };
 
   return (
     <header className="sticky top-0 z-40 bg-light-bg/95 dark:bg-dark-bg/95 backdrop-blur-md border-b border-rose-200/80 dark:border-rose-900/60 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Brand Logo with Circular Profile Avatar + Hana Hassan */}
+        {/* Brand Logo with Avatar + Hana Hassan */}
         <button
           type="button"
-          onClick={() => handleLinkClick("home")}
+          onClick={() =>
+            handleNavClick({ label: "Home", sectionId: "home", routePath: "/" })
+          }
           className="inline-flex items-center gap-2.5 text-base sm:text-xl font-extrabold tracking-tight text-rose-950 dark:text-white hover:text-brand-primary dark:hover:text-rose-400 transition-colors cursor-pointer text-left shrink-0"
         >
-          <span className="w-9 h-9 rounded-full overflow-hidden border-2 border-brand-primary/70 dark:border-rose-400/70 bg-rose-100 dark:bg-dark-surface flex items-center justify-center shrink-0 shadow-2xs">
+          <span className="w-9 h-9 rounded-full overflow-hidden border-2 border-brand-primary/70 dark:border-rose-400/70 bg-rose-100 dark:bg-dark-surface flex items-center justify-center shrink-0">
             {avatarSrc ? (
               <img
                 src={avatarSrc}
@@ -88,19 +105,27 @@ const Navbar = ({ onSelectSection, avatarSrc }: NavbarProps) => {
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-5 lg:gap-7"
         >
-          {HANA_NAV_LINKS.map((item) => (
-            <button
-              key={item.sectionId}
-              type="button"
-              onClick={() => handleLinkClick(item.sectionId)}
-              className="text-sm font-medium text-rose-900/75 dark:text-rose-200/75 hover:text-brand-primary dark:hover:text-rose-400 transition-colors cursor-pointer"
-            >
-              {item.label}
-            </button>
-          ))}
+          {HANA_NAV_LINKS.map((item) => {
+            const isActive =
+              location.pathname === item.routePath && item.routePath !== "/";
+            return (
+              <button
+                key={item.sectionId}
+                type="button"
+                onClick={() => handleNavClick(item)}
+                className={`text-sm font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? "text-brand-primary dark:text-rose-400 font-semibold"
+                    : "text-rose-900/75 dark:text-rose-200/75 hover:text-brand-primary dark:hover:text-rose-400"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Right Controls: Theme Toggle + Mobile Menu Button */}
+        {/* Right Controls: Theme Toggle + Mobile Menu Toggle */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
@@ -138,7 +163,7 @@ const Navbar = ({ onSelectSection, avatarSrc }: NavbarProps) => {
         </div>
       </div>
 
-      {/* Mobile Collapsible Nav Drawer */}
+      {/* Mobile Collapsible Menu */}
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
@@ -148,7 +173,7 @@ const Navbar = ({ onSelectSection, avatarSrc }: NavbarProps) => {
             <button
               key={item.sectionId}
               type="button"
-              onClick={() => handleLinkClick(item.sectionId)}
+              onClick={() => handleNavClick(item)}
               className="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-rose-900 dark:text-rose-100 hover:text-brand-primary dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-dark-bg transition-colors cursor-pointer"
             >
               {item.label}
