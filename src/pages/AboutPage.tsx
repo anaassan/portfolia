@@ -76,9 +76,9 @@ const AboutPage = () => {
             <div className="bg-light-surface dark:bg-dark-surface border border-rose-200/80 dark:border-rose-900/60 rounded-2xl p-6 sm:p-8 space-y-4">
               <p className="text-sm sm:text-base text-rose-900/85 dark:text-rose-100/85 leading-relaxed">
                 Across roles in finance, sales, data collection, and community
-                training in Hargeisa—including work with Sidra Hospital,
+                training in Hargeisa including work with Sidra Hospital,
                 Shaqodoon Organization, Hiraal Youth Center, Manchester Company,
-                and SO Company—Hana developed strong habits around accuracy,
+                and SO Company Hana developed strong habits around accuracy,
                 clear reporting, and working with diverse teams.
               </p>
               <p className="text-sm sm:text-base text-rose-900/85 dark:text-rose-100/85 leading-relaxed">

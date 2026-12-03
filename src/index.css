@@ -1,13 +1,37 @@
 @import "tailwindcss";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-light-bg: #FFFDF9;
-  --color-light-surface: #FFFFFF;
-  --color-dark-bg: #1A1219;
-  --color-dark-surface: #2A1D28;
-  --color-brand-primary: #E11D48;
-  --color-brand-secondary: #D97706;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-light-bg: #fffaf9;
+  --color-light-surface: #ffffff;
+  --color-dark-bg: #14090e;
+  --color-dark-surface: #220f18;
+  --color-brand-primary: #be185d;
+  --color-brand-secondary: #d97706;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
 }
 
 @keyframes slow-orbit {
@@ -29,23 +53,15 @@
 }
 
 .animate-slow-orbit {
-  animation: slow-orbit 14s linear infinite;
+  animation: slow-orbit 18s linear infinite;
 }
 
 .animate-stack-marquee {
   display: flex;
   width: max-content;
-  animation: stack-marquee 22s linear infinite;
+  animation: stack-marquee 24s linear infinite;
 }
 
 .animate-stack-marquee:hover {
   animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-slow-orbit,
-  .animate-stack-marquee {
-    animation: none;
-    transform: none;
-  }
 }
