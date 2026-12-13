@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin, Mail, User } from "lucide-react";
+import { ArrowRight, MapPin, Mail, User, Download } from "lucide-react";
 import hanaPortrait from "../assets/hana-portrait.jpeg";
 
 const GITHUB_URL = "https://github.com/anaassan";
@@ -101,6 +101,14 @@ const HomePage = () => {
                   <span>View Projects</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+                <a
+    href="/Hana_Hassan_Yusuf_CV.pdf"
+    download="Hana_Hassan_Yusuf_CV.pdf"
+    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-light-surface dark:bg-dark-surface text-rose-950 dark:text-rose-100 border border-rose-200 dark:border-rose-900/70 hover:border-brand-primary dark:hover:border-rose-400 font-semibold text-sm transition-colors"
+  >
+    <Download className="w-4 h-4 text-brand-secondary dark:text-amber-400" />
+    <span>Download CV</span>
+  </a>
 
                 <Link
                   to="/about"
